@@ -4,6 +4,17 @@ This folder contains information about the dataset used in SenseCheck, along wit
 
 ---
 
+## 🔗 Dataset Links
+
+| Resource | Link |
+|---|---|
+| Hugging Face Dataset Card | https://huggingface.co/datasets/super_glue |
+| SuperGLUE Benchmark | https://super.gluebenchmark.com/ |
+| Original WiC Paper | https://arxiv.org/abs/1808.09121 |
+| WiC Official Website | https://pilehvar.github.io/wic/ |
+
+---
+
 ## 📖 Dataset Overview
 
 **Name:** Word-in-Context (WiC)  
@@ -14,10 +25,16 @@ This folder contains information about the dataset used in SenseCheck, along wit
 
 ---
 
-## 📥 How to Download
+## 📥 How to Load
 
-The dataset is publicly available via Hugging Face Datasets. No manual download needed:
+The dataset is publicly available via Hugging Face Datasets. No manual download needed.
 
+**Step 1 — Install the library:**
+```bash
+pip install datasets
+```
+
+**Step 2 — Load the dataset:**
 ```python
 from datasets import load_dataset
 
@@ -25,7 +42,40 @@ dataset = load_dataset("super_glue", "wic")
 print(dataset)
 ```
 
-This will automatically download and cache the dataset locally.
+**Output:**
+```
+DatasetDict({
+    train: Dataset({features: ['word', 'sentence1', 'sentence2', 'start1', 'end1', 'start2', 'end2', 'label', 'idx'], num_rows: 5428}),
+    validation: Dataset({features: ['word', 'sentence1', 'sentence2', 'start1', 'end1', 'start2', 'end2', 'label', 'idx'], num_rows: 638}),
+    test: Dataset({features: ['word', 'sentence1', 'sentence2', 'start1', 'end1', 'start2', 'end2', 'label', 'idx'], num_rows: 1400})
+})
+```
+
+**Step 3 — Inspect an example:**
+```python
+print(dataset["train"][0])
+
+# Output:
+# {
+#   'word': 'place',
+#   'sentence1': 'Do you want to come over to my place later?',
+#   'sentence2': 'A popular meeting place for tourists.',
+#   'start1': 38, 'end1': 43,
+#   'start2': 16, 'end2': 21,
+#   'label': 1
+# }
+```
+
+**Step 4 — Convert to pandas (optional):**
+```python
+import pandas as pd
+
+train_df = pd.DataFrame(dataset["train"])
+val_df   = pd.DataFrame(dataset["validation"])
+print(train_df.head())
+```
+
+> **Note:** The official test split does not expose labels. See `splits_info.txt` for how this project handles that.
 
 ---
 
@@ -70,7 +120,7 @@ See `splits_info.txt` for the exact label distribution in each split.
 
 ---
 
-## 🧪 Example
+## 🧪 Examples
 
 ```
 Word:       play
@@ -109,11 +159,3 @@ The dataset is approximately **balanced**:
   year      = {2019}
 }
 ```
-
----
-
-## 🔗 Links
-
-- SuperGLUE Benchmark: https://super.gluebenchmark.com/
-- Hugging Face Dataset Card: https://huggingface.co/datasets/super_glue
-- Original WiC paper: https://arxiv.org/abs/1808.09121
