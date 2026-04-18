@@ -9,16 +9,13 @@ This folder contains information about the dataset used in SenseCheck, along wit
 | Resource | Link |
 |---|---|
 | Hugging Face Dataset Card | https://huggingface.co/datasets/super_glue |
-| SuperGLUE Benchmark | https://super.gluebenchmark.com/ |
 | Original WiC Paper | https://arxiv.org/abs/1808.09121 |
-| WiC Official Website | https://pilehvar.github.io/wic/ |
 
 ---
 
 ## 📖 Dataset Overview
 
 **Name:** Word-in-Context (WiC)  
-**Source:** SuperGLUE Benchmark  
 **Task:** Binary classification — given a target word and two sentences, predict whether the word has the **same meaning** (1) or a **different meaning** (0) across the two contexts.  
 **Language:** English  
 **Domain:** General (sourced from WordNet and VerbNet lexicographic resources)
