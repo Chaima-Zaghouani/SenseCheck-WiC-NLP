@@ -1,0 +1,79 @@
+============================================================
+  SenseCheck — Dataset Split Information
+  Dataset: Word-in-Context (WiC) from SuperGLUE
+============================================================
+
+SOURCE DATA
+-----------
+The official WiC test split does not expose labels (standard
+benchmark practice). Therefore, the labeled train and validation
+splits were combined and re-split using stratified sampling.
+
+  Official train split:       5,428 examples  (labeled)
+  Official validation split:    638 examples  (labeled)
+  Official test split:        1,400 examples  (NO labels)
+  -------------------------------------------------------
+  Total labeled examples:     6,066 examples
+
+RANDOM SEED
+-----------
+  SEED = 42  (used for all splits for reproducibility)
+
+CUSTOM SPLITS USED IN THIS PROJECT
+------------------------------------
+A stratified train / validation / test split was created
+from the 6,066 labeled examples:
+
+  Train      (70%)  →  4,246 examples
+  Validation (15%)  →    910 examples
+  Test       (15%)  →    910 examples
+  ----------------------------------------
+  Total              →  6,066 examples
+
+LABEL DISTRIBUTION
+------------------
+Labels are approximately balanced across all splits (~50/50).
+
+  Label 0 = Different Meaning
+  Label 1 = Same Meaning
+
+  TRAIN split:
+    Label 0 (Different Meaning):  ~2,123  (~50%)
+    Label 1 (Same Meaning):       ~2,123  (~50%)
+
+  VALIDATION split:
+    Label 0 (Different Meaning):  ~455    (~50%)
+    Label 1 (Same Meaning):       ~455    (~50%)
+
+  TEST split (held-out, never seen during training or tuning):
+    Label 0 (Different Meaning):  ~455    (~50%)
+    Label 1 (Same Meaning):       ~455    (~50%)
+
+NOTES
+-----
+- Stratified sampling ensures the label ratio is preserved
+  across all three splits.
+- The test split was never used during training or
+  hyperparameter tuning. It was only used for final
+  model evaluation and comparison.
+- The validation split was used for hyperparameter tuning
+  of all three models (Naive Bayes, Logistic Regression,
+  DistilBERT).
+
+HOW TO REPRODUCE
+----------------
+The splits are created in Cell 5 of the notebook:
+  Code/SenseCheck_notebook.ipynb
+
+  from sklearn.model_selection import train_test_split
+
+  train_df, temp_df = train_test_split(
+      full_labeled_df, test_size=0.30,
+      random_state=42, stratify=full_labeled_df["label"]
+  )
+  val_df, test_df = train_test_split(
+      temp_df, test_size=0.50,
+      random_state=42, stratify=temp_df["label"]
+  )
+
+============================================================
