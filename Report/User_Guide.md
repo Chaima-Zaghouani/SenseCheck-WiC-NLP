@@ -275,7 +275,7 @@ A small grid search was conducted for each classical model on the validation set
 
 #### Hyperparameter Tuning — DistilBERT
 
-A small search over learning rate ∈ {2e-5, 3e-5} and number of epochs ∈ {3, 5} was conducted, with model selection based on validation F1. Best configuration: `lr=3e-5`, `num_train_epochs=5`.
+A small search over learning rate ∈ {2e-5, 3e-5} (both run for 5 epochs) was conducted, with model selection based on validation F1. Best configuration: `lr=3e-5`, `num_train_epochs=5`.
 
 #### Final Test Results
 
@@ -364,7 +364,7 @@ All core design decisions — task selection, model comparison structure, data s
 ```
 .
 ├── app.py                  # Main Gradio application
-├── README.md               # This user guide
+├── User_Guide.md               # This user guide
 ├── requirements.txt        # Python dependencies
 └── saved_models/
     ├── nb_wic_tuned.joblib           # Tuned Naive Bayes pipeline
