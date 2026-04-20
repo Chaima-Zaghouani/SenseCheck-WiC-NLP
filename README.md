@@ -19,7 +19,7 @@ It supports three models and explains each prediction:
 
 | Model | Accuracy | F1 Score |
 |---|---:|---:|
-| **DistilBERT** | **0.7000** | **0.7256** |
+| **DistilBERT** | **0.6967** | **0.7113** |
 | Naive Bayes | 0.6220 | 0.6253 |
 | Logistic Regression | 0.5857 | 0.5880 |
 
@@ -45,7 +45,7 @@ SenseCheck-WiC-NLP/
 │   └── splits_info.txt              ← Train / validation / test split details
 │
 ├── Report/
-│   └── User_Guide.md                   ← Full user guide and documentation
+│   └── User_Guide.md                ← Full user guide and documentation
 │
 ├── Figures/
 │   └── Screenshot.png               ← Screenshot of the Gradio app
