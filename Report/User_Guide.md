@@ -338,7 +338,7 @@ The following describes what was built and why it goes beyond simply importing a
 
 **Classical models lack positional awareness:** Naive Bayes and Logistic Regression treat the entire input as a bag of tokens. They cannot tell whether the target word appears at the beginning or end of a sentence, or what immediately precedes or follows it.
 
-**DistilBERT is not perfect:** Even at 70% accuracy, DistilBERT is wrong roughly 30% of the time on this task. The WiC task remains an open challenge, and even larger models do not achieve perfect scores.
+**DistilBERT is not perfect:** Even at ~70% accuracy, DistilBERT is wrong roughly 30% of the time on this task. The WiC task remains an open challenge, and even larger models do not achieve perfect scores.
 
 **Input quality affects output:** If users enter sentences where the target word does not naturally appear, or enters grammatically unusual input, model behavior is unpredictable.
 
