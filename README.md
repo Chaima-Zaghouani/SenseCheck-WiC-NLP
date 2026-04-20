@@ -1,6 +1,7 @@
 # 📘 SenseCheck: A Word-in-Context Ambiguity Explorer
 
 > **ARI 525 — NLP | University of Michigan–Flint | Winter 2026**
+
 > **Author:** Chaima Zaghouani
 
 ---
