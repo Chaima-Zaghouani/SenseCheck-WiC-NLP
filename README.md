@@ -74,7 +74,7 @@ See [`Code/README.md`](Code/README.md) for step-by-step instructions.
 
 ## 📖 Documentation
 
-- Full user guide → [`Report/User_Guide.md`](Report/README.md)
+- Full user guide → [`Report/User_Guide.md`](Report/User_Guide.md`)
 - Dataset details → [`Dataset/README.md`](Dataset/README.md)
 - Model files → [`saved_models/README.md`](saved_models/README.md)
 - How to run the code → [`Code/README.md`](Code/README.md)
