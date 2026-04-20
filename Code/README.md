@@ -20,7 +20,7 @@ This folder contains the full Google Colab notebook used to build, train, evalua
 2. Click **File → Upload notebook**
 3. Upload `SenseCheck_notebook.ipynb`
 
-Or, if this repository is public, you can open it directly:  
+Or, if this repository is public, you can open it directly:
 `File → Open notebook → GitHub → paste the repo URL`
 
 ### Step 2 — Enable GPU (important for DistilBERT)
@@ -29,7 +29,7 @@ Or, if this repository is public, you can open it directly:
 2. Set **Hardware accelerator** to **T4 GPU**
 3. Click **Save**
 
-> ⚠️ Without a GPU, the DistilBERT fine-tuning step (Cell 12–13) will be very slow (several hours vs. ~40 minutes on GPU).
+> ⚠️ Without a GPU, the DistilBERT fine-tuning step (Cell 12–13) will be very slow (several hours vs. ~17 minutes on GPU).
 
 ### Step 3 — Run all cells in order
 
@@ -70,8 +70,8 @@ The notebook is organized into 20 numbered sections. You can run them from top t
 | Environment setup (Cells 1–2) | ~3 min | ~5 min |
 | Data loading and splitting (Cells 3–7) | ~1 min | ~2 min |
 | Classical model training (Cell 8) | < 10 sec | < 10 sec |
-| DistilBERT hyperparameter search (Cell 12) | ~40 min | Several hours |
-| Final DistilBERT training (Cell 13) | ~20 min | Several hours |
+| DistilBERT hyperparameter search (Cell 12) | ~13 min | Several hours |
+| Final DistilBERT training (Cell 13) | ~4 min | Several hours |
 | Evaluation and plots (Cells 14–17) | ~5 min | ~10 min |
 | Gradio app launch (Cell 20) | Instant | Instant |
 
@@ -104,7 +104,7 @@ After running all cells, the notebook produces:
 
 | Model | Accuracy | F1 Score | Train Time (s) | Inference (s/sample) |
 |---|---:|---:|---:|---:|
-| **DistilBERT** | **0.6967** | **0.7113** | ~215 | ~1.2 |
+| **DistilBERT** | **0.6967** | **0.7113** | ~215 | ~0.002 |
 | Naive Bayes | 0.6220 | 0.6253 | < 1 | < 0.001 |
 | Logistic Regression | 0.5857 | 0.5880 | ~3 | < 0.001 |
 
@@ -113,11 +113,11 @@ After running all cells, the notebook produces:
 ```
                    precision  recall  f1-score  support
 
-Different Meaning     0.7188  0.6462    0.6806      ...
-    Same Meaning      0.6786  0.7473    0.7113      ...
+Different Meaning     0.7188  0.6462    0.6806      455
+    Same Meaning      0.6786  0.7473    0.7113      455
 
-         accuracy                       0.6967      ...
-        macro avg     0.6987  0.6967    0.6959      ...
+         accuracy                       0.6967      910
+        macro avg     0.6987  0.6967    0.6959      910
 ```
 
 ### Confusion Matrix
@@ -126,7 +126,7 @@ The DistilBERT confusion matrix (Cell 15) shows a roughly balanced performance a
 
 ### Error Analysis (Cell 17)
 
-The most difficult target words for the best model were highly polysemous words such as `light`, `run`, `bank`, and `play` — words with many closely related senses that are genuinely hard to distinguish from context alone.
+The most difficult target words for the best model were highly polysemous words such as `make`, `hold`, `cut`, and `carry` — words with many closely related senses that are genuinely hard to distinguish from context alone.
 
 ---
 
@@ -153,14 +153,14 @@ saved_models/
 
 ## 🛠️ Troubleshooting
 
-**ImportError / version conflicts on numpy or scipy:**  
+**ImportError / version conflicts on numpy or scipy:**
 Run Cell 1 first (the environment repair cell), then restart the runtime: **Runtime → Restart runtime**, and run all cells again.
 
-**DistilBERT training is extremely slow:**  
+**DistilBERT training is extremely slow:**
 Make sure GPU is enabled: **Runtime → Change runtime type → T4 GPU**.
 
-**Gradio app doesn't launch:**  
+**Gradio app doesn't launch:**
 Make sure you ran Cells 19 (load models) before Cell 20. If models are not found, re-run from Cell 8.
 
-**`KeyError: 'label'` when loading the WiC test split:**  
+**`KeyError: 'label'` when loading the WiC test split:**
 This is expected — the official WiC test split does not expose labels. The notebook handles this by building a custom split from the official train + validation data (Cell 5).
