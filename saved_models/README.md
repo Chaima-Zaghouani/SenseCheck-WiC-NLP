@@ -18,7 +18,6 @@ Run the full notebook in `Code/` (Cells 1–18) and it will automatically save `
 **Option B — Download from Hugging Face:**
 ```python
 from huggingface_hub import hf_hub_download
-
 hf_hub_download(
     repo_id="distilbert-base-uncased",
     filename="model.safetensors",
@@ -75,7 +74,7 @@ The file `model_comparison_results.csv` contains the final evaluation results on
 
 | Model | Accuracy | F1 Score | Train Time (s) | Inference (s/sample) |
 |---|---:|---:|---:|---:|
-| **DistilBERT** | **0.7000** | **0.7256** | ~2400 | ~1.2 |
+| **DistilBERT** | **0.6967** | **0.7113** | ~215 | ~0.002 |
 | Naive Bayes | 0.6220 | 0.6253 | < 1 | < 0.001 |
 | Logistic Regression | 0.5857 | 0.5880 | ~3 | < 0.001 |
 
@@ -84,18 +83,21 @@ The file `model_comparison_results.csv` contains the final evaluation results on
 ## ℹ️ Model Details
 
 ### `nb_wic_tuned.joblib`
+
 A scikit-learn `Pipeline` containing:
 - `CountVectorizer(ngram_range=(1,1), min_df=2, max_df=0.98)`
 - `MultinomialNB(alpha=0.1)`
 
 ### `lr_wic_tuned.joblib`
+
 A scikit-learn `Pipeline` containing:
 - `TfidfVectorizer(ngram_range=(1,2), sublinear_tf=True, norm='l2')`
 - `LogisticRegression(C=8.0, class_weight='balanced', solver='liblinear')`
 
 ### `distilbert_wic_tuned/`
+
 A fine-tuned `distilbert-base-uncased` model for binary sequence classification:
 - Label 0 → `Different Meaning`
 - Label 1 → `Same Meaning`
 - Fine-tuned for 5 epochs with `lr=3e-5`, `weight_decay=0.01`, `warmup_ratio=0.1`
-- Trained on WiC (train + validation splits combined, ~5,100 examples)
+- Trained on WiC (train + validation splits combined, ~5,156 examples)
