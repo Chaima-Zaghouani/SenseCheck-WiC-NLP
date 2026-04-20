@@ -255,9 +255,9 @@ Display Output
 - Model selection was based on best validation F1 score
 - Final model was retrained on the combined train + validation set before test evaluation
 
-**Compute requirements:** Requires a GPU for reasonable training time (5 epochs took approximately 30–60 minutes on a Colab T4 GPU). CPU inference is functional but slow (~1–2 seconds per example).
+**Compute requirements:** Requires a GPU for reasonable training time (5 epochs took approximately 3–4 minutes per run on a Colab T4 GPU). CPU inference is functional but slow (~1–2 seconds per example).
 
-**Known biases and limitations:** DistilBERT inherits the biases of its pre-training corpus (Wikipedia and BooksCorpus), which overrepresents formal English and may underperform on informal or domain-specific language. The model was fine-tuned on a relatively small dataset (~4,000 training examples), which limits generalization to rare or highly technical words.
+**Known biases and limitations:** DistilBERT inherits the biases of its pre-training corpus (Wikipedia and BooksCorpus), which overrepresents formal English and may underperform on informal or domain-specific language. The model was fine-tuned on a relatively small dataset (~5,000 training examples, train + validation combined), which limits generalization to rare or highly technical words.
 
 ---
 
@@ -281,7 +281,7 @@ A small search over learning rate ∈ {2e-5, 3e-5} (both run for 5 epochs) was c
 
 | Model | Accuracy | F1 Score | Train Time | Inference (s/sample) |
 |---|---:|---:|---:|---:|
-| **DistilBERT** | **0.7000** | **0.7256** | ~40 min (GPU) | ~1.2s (CPU) |
+| **DistilBERT** | **0.6967** | **0.7113** | ~215 | ~0.002 |
 | Naive Bayes | 0.6220 | 0.6253 | <1s | <0.001s |
 | Logistic Regression | 0.5857 | 0.5880 | ~3s | <0.001s |
 
