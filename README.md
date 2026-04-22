@@ -45,6 +45,10 @@ SenseCheck-WiC-NLP/
 │   ├── README.md                    ← Dataset description and how to load it
 │   └── splits_info.txt              ← Train / validation / test split details
 │
+├── Demo/
+│   ├── README.md                    ← Contains demo video link
+│   └── SenseCheck_NLP_APP_Chaima_Zaghouani.mp4  ← Demo video
+│
 ├── Report/
 │   └── User_Guide.md                ← Full user guide and documentation
 │
@@ -75,7 +79,9 @@ See [`Code/README.md`](Code/README.md) for step-by-step instructions.
 
 ## 📖 Documentation
 
-- Full user guide → [`Report/User_Guide.md`](Report/User_Guide.md)
-- Dataset details → [`Dataset/README.md`](Dataset/README.md)
-- Model files → [`saved_models/README.md`](saved_models/README.md)
-- How to run the code → [`Code/README.md`](Code/README.md)
+- ⚙️ How to run the code → [`Code/README.md`](Code/README.md)
+- 📊 Dataset details → [`Dataset/README.md`](Dataset/README.md)
+- 🎥 Demo video → [`Demo/README.md`](Demo/README.md)
+- 📘 Full user guide → [`Report/User_Guide.md`](Report/User_Guide.md)
+- 🤖 Model files → [`saved_models/README.md`](saved_models/README.md)
+
