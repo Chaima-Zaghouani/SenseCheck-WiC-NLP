@@ -21,6 +21,9 @@
 4. [Contributions](#4-contributions)
 5. [Limitations](#5-limitations)
 6. [AI Tool Usage](#6-ai-tool-usage)
+7. [Project Structure](#7-project-structure)
+8. [References](#8-references)
+
 
 ---
 
