@@ -83,7 +83,7 @@ See [`Code/README.md`](Code/README.md) for step-by-step instructions.
 
 - ⚙️ How to run the code → [`Code/README.md`](Code/README.md)
 - 📊 Dataset details → [`Dataset/README.md`](Dataset/README.md)
-- 🎥 Demo video → [`Demo/README.md`](Demo/README.md)
+- 🎥 Demo video → [Watch the demo](Demo/SenseCheck_NLP_APP_Chaima_Zaghouani.mp4)
 - 📘 Full user guide → [`Report/User_Guide.md`](Report/User_Guide.md)
 - 📄 PDF version → [`Report/User_Guide.pdf`](Report/User_Guide.pdf)
 - 🤖 Model files → [`saved_models/README.md`](saved_models/README.md)
