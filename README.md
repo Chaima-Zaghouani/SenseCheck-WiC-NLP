@@ -46,11 +46,12 @@ SenseCheck-WiC-NLP/
 │   └── splits_info.txt              ← Train / validation / test split details
 │
 ├── Demo/
-│   ├── README.md                    ← Contains demo video link
+│   ├── README.md                    ← Demo instructions and video link
 │   └── SenseCheck_NLP_APP_Chaima_Zaghouani.mp4  ← Demo video
 │
 ├── Report/
-│   └── User_Guide.md                ← Full user guide and documentation
+│   ├── User_Guide.md                ← Full user guide (GitHub version)
+│   └── User_Guide.pdf               ← Final formatted report (for submission)
 │
 ├── Figures/
 │   └── Screenshot.png               ← Screenshot of the Gradio app
@@ -60,8 +61,9 @@ SenseCheck-WiC-NLP/
 │   ├── lr_wic_tuned.joblib          ← Trained Logistic Regression pipeline
 │   ├── model_comparison_results.csv ← Final evaluation results
 │   ├── distilbert_wic_tuned/        ← Fine-tuned DistilBERT (model.safetensors missing — see README)
-│   └── README.md                    ← How to download the missing model file
+│   └── README.md                    ← Instructions to download missing model file
 │
+├── README.md                        ← Main project overview 
 └── .gitignore
 ```
 
@@ -83,5 +85,6 @@ See [`Code/README.md`](Code/README.md) for step-by-step instructions.
 - 📊 Dataset details → [`Dataset/README.md`](Dataset/README.md)
 - 🎥 Demo video → [`Demo/README.md`](Demo/README.md)
 - 📘 Full user guide → [`Report/User_Guide.md`](Report/User_Guide.md)
+- 📄 PDF version → [`Report/User_Guide.pdf`](Report/User_Guide.pdf)
 - 🤖 Model files → [`saved_models/README.md`](saved_models/README.md)
 
